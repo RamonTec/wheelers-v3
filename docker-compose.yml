@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: wheelers_admin
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: wheelers_db
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: wheelers_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@wheelers.com"
+      PGADMIN_DEFAULT_PASSWORD: "secret"
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
